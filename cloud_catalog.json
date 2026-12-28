@@ -1,0 +1,159 @@
+{
+  "app": {
+    "name": "GR33N",
+    "version": "3.0.0-PS5",
+    "basedOn": "actuallyniaxx/GR33N (GPL-3.0)"
+  },
+  "games": [
+    {
+      "id": "XCLD_PORTAL",
+      "name": "Xbox Cloud Home",
+      "publisher": "Microsoft / xCloud",
+      "desc": "Portal oficial Xbox Cloud Gaming em tela cheia. Requer conta Microsoft (e Game Pass Ultimate para jogos pagos).",
+      "url": "https://www.xbox.com/play",
+      "image": "/assets/art_ctrl.jpg",
+      "entitled": true,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_FORTNITE",
+      "name": "Fortnite",
+      "publisher": "Epic Games",
+      "desc": "Gratuito oficialmente no Xbox Cloud Gaming com conta Microsoft grátis (sem assinatura paga).",
+      "url": "https://www.xbox.com/play/games/fortnite/BT5P2X999VH2",
+      "image": "/assets/art_scifi.jpg",
+      "entitled": true,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_F2P",
+      "name": "Free-to-Play",
+      "publisher": "Xbox Cloud Gaming",
+      "desc": "Galeria oficial de todos os títulos gratuitos jogáveis na nuvem Xbox sem assinatura paga.",
+      "url": "https://www.xbox.com/play/gallery/free-to-play",
+      "image": "/assets/art_fantasy.jpg",
+      "entitled": true,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_GFN",
+      "name": "GeForce NOW",
+      "publisher": "NVIDIA (Free Tier)",
+      "desc": "Transmita seus jogos PC elegíveis da Steam/Epic no plano gratuito oficial da NVIDIA.",
+      "url": "https://play.geforcenow.com",
+      "image": "/assets/art_chip.jpg",
+      "entitled": true,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_REMOTE",
+      "name": "Remote Play",
+      "publisher": "Seu Console Xbox",
+      "desc": "Transmita jogos direto do seu próprio Xbox Series ou One na sua rede, sem assinatura paga e sem filas.",
+      "url": "https://www.xbox.com/play/consoles",
+      "image": "/assets/art_hw.jpg",
+      "entitled": true,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_GP_ALL",
+      "name": "All Cloud Games",
+      "publisher": "Game Pass Ultimate",
+      "desc": "Catálogo completo A–Z do Xbox Cloud Gaming (requer assinatura oficial Game Pass Ultimate ativa).",
+      "url": "https://www.xbox.com/play/gallery/all-games",
+      "image": "/assets/art_chip.jpg",
+      "entitled": false,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_GP_NEW",
+      "name": "Recently Added",
+      "publisher": "Game Pass Ultimate",
+      "desc": "Lançamentos e novidades recentes na nuvem Xbox (requer assinatura oficial ativa).",
+      "url": "https://www.xbox.com/play/gallery/recently-added",
+      "image": "/assets/art_fantasy.jpg",
+      "entitled": false,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_GP_POP",
+      "name": "Most Popular",
+      "publisher": "Game Pass Ultimate",
+      "desc": "Jogos mais acessados pelos assinantes do Xbox Cloud Gaming.",
+      "url": "https://www.xbox.com/play/gallery/most-popular",
+      "image": "/assets/art_scifi.jpg",
+      "entitled": false,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_GP_BYOG",
+      "name": "Own Games Cloud",
+      "publisher": "Microsoft Store",
+      "desc": "Transmita jogos elegíveis que você já comprou na sua conta Microsoft.",
+      "url": "https://www.xbox.com/play/gallery/stream-your-own-game",
+      "image": "/assets/art_ctrl.jpg",
+      "entitled": false,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_LINK",
+      "name": "Microsoft Link",
+      "publisher": "OAuth Device Code",
+      "desc": "Página oficial Microsoft para vincular sua conta com código de dispositivo.",
+      "url": "https://www.microsoft.com/link",
+      "image": "/assets/art_hw.jpg",
+      "entitled": true,
+      "kind": "auth"
+    },
+    {
+      "id": "XCLD_PROSPERO",
+      "name": "ProsperoWeb",
+      "publisher": "kvaps (Open-Source)",
+      "desc": "Navegador WebKit otimizado para PS5 com aceleração H.264/HEVC e DualSense.",
+      "url": "https://github.com/kvaps/ProsperoWeb/releases",
+      "image": "/assets/art_ctrl.jpg",
+      "entitled": true,
+      "kind": "remote"
+    },
+    {
+      "id": "XCLD_STATUS",
+      "name": "Xbox Status",
+      "publisher": "Xbox Support",
+      "desc": "Verifique disponibilidade, filas e manutenção dos servidores em tempo real.",
+      "url": "https://support.xbox.com/xbox-live-status",
+      "image": "/assets/art_hw.jpg",
+      "entitled": true,
+      "kind": "remote"
+    },
+    {
+      "id": "DBG_TESTCARD",
+      "name": "VIDEO_DEBUG",
+      "publisher": "GR33N - local",
+      "desc": "Carta de ajuste local (SMPTE + barra de judder + borda overscan) para diagnosticar vídeo/TV.",
+      "url": "",
+      "image": "/assets/art_chip.jpg",
+      "entitled": true,
+      "kind": "testcard"
+    },
+    {
+      "id": "DBG_AUTH",
+      "name": "ACCOUNT_AUTH",
+      "publisher": "Microsoft OAuth",
+      "desc": "Tela oficial de login por código de dispositivo (microsoft.com/link).",
+      "url": "",
+      "image": "/assets/art_fantasy.jpg",
+      "entitled": true,
+      "kind": "auth"
+    },
+    {
+      "id": "DBG_PING",
+      "name": "NET_LATENCY",
+      "publisher": "GR33N - local",
+      "desc": "Painel de medição de latência local e diagnóstico de rede.",
+      "url": "",
+      "image": "/assets/art_scifi.jpg",
+      "entitled": true,
+      "kind": "ping"
+    }
+  ]
+}

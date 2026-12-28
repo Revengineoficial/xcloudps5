@@ -1,0 +1,13 @@
+{
+  "name": "xcloudps5",
+  "titleId": "XCLDP0001",
+  "version": "3.1.0",
+  "license": "GPL-3.0",
+  "singleElf": true,
+  "serverBinary": "app/ps5_native/xcloudps5_server.elf",
+  "entrypoint": "http://127.0.0.1:8055/",
+  "defaultPort": 8055,
+  "icon": "sce_sys/icon0.png",
+  "background": "sce_sys/pic1.png",
+  "description": "CloudPlay Edition (inspirado no GR33N do PS3 + Better xCloud): calibração deadzone DualSense, região/idioma, favoritos, recentes, ping live e single-ELF PS5."
+}

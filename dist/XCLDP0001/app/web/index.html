@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GR33N — xcloudps5 v3.1.0-PS5</title>
+  <link rel="icon" type="image/png" href="/assets/icon0.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="gr33n-shell" id="shell">
+    <!-- TOPBAR (64px — exact GR33N COL_BAR #060807) -->
+    <header class="topbar">
+      <div class="brand" id="brandHome">
+        <span class="brand-logo">GR33N</span>
+        <span class="brand-ver" id="brandVer">3.1.0-PS5</span>
+      </div>
+      <nav class="tabs" id="tabBar" role="tablist"></nav>
+      <div class="profile" id="profileBox" title="Account">
+        <div class="profile-meta">
+          <div class="profile-name" id="profileName">Sign in</div>
+          <div class="profile-score" id="profileScore">microsoft.com/link</div>
+        </div>
+        <div class="profile-avatar" id="profileAvatar">X</div>
+      </div>
+    </header>
+
+    <!-- CONTENT (1280x720 logical layout) -->
+    <main class="content" id="content" tabindex="-1"></main>
+
+    <!-- BOTBAR (48px — exact GR33N COL_BAR #060807) -->
+    <footer class="botbar" id="botbar"></footer>
+
+    <!-- DETAIL OVERLAY (exact GR33N panel) -->
+    <div class="overlay hidden" id="detailOverlay">
+      <div class="detail-panel" id="detailPanel"></div>
+    </div>
+
+    <!-- AUTH OVERLAY (Device-Code Microsoft OAuth) -->
+    <div class="overlay hidden" id="authOverlay">
+      <div class="detail-panel auth-panel" id="authPanel"></div>
+    </div>
+
+    <!-- TESTCARD (GR33N VIDEO_DEBUG — SMPTE + judder bar + overscan border) -->
+    <div class="testcard hidden" id="testcard">
+      <canvas id="testcardCanvas" width="1280" height="720"></canvas>
+      <div class="testcard-hint" id="testcardHint"></div>
+    </div>
+
+    <!-- DEBUG HUD (corner 0..3, scale 1..3) -->
+    <div class="debug-hud hidden" id="debugHud"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

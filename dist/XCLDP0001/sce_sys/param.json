@@ -1,0 +1,24 @@
+{
+  "applicationCategoryType": 0,
+  "applicationDrmType": "free",
+  "attribute": 0,
+  "attribute2": 0,
+  "attribute3": 0,
+  "contentBadgeType": 0,
+  "contentId": "IV0000-XCLDP0001_00-XCLOUDPS50000003",
+  "contentVersion": "03.001.000",
+  "localizedParameters": {
+    "defaultLanguage": "pt-BR",
+    "pt-BR": {
+      "titleName": "xcloudps5 v3.1 — CloudPlay Edition"
+    },
+    "en-US": {
+      "titleName": "xcloudps5 v3.1 — CloudPlay Edition"
+    }
+  },
+  "masterVersion": "03.01",
+  "requiredSystemSoftwareVersion": "0x0000000000000000",
+  "sdkVersion": "0x0000000000000000",
+  "titleId": "XCLDP0001",
+  "versionFileUri": ""
+}
