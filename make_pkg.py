@@ -41,6 +41,7 @@ STAGE_DIR = ROOT / "dist" / "pkgstage" / TITLE_ID
 # e_types que o ps5-pkgkit fake-assina (ET_SCE_EXEC_ASLR / ET_SCE_DYNAMIC)
 SCE_E_TYPES = (0xFE10, 0xFE18)
 ET_EXEC = 2
+ET_DYN = 3  # prospero-clang gera PIE por padrão
 
 
 def check_elf(elf: Path) -> int:
@@ -74,13 +75,13 @@ def stage(elf: Path, e_type: int) -> None:
     data = bytearray(elf.read_bytes())
     if e_type not in SCE_E_TYPES:
         # O ps5-pkgkit só fake-assina e_type 0xFE10/0xFE18 (apps nativos PS5).
-        # ELFs de payload (ET_EXEC=2) são patcheados na CÓPIA staged — o ELF
-        # original para elfldr/websrv permanece intacto.
-        if e_type != ET_EXEC:
+        # ELFs de payload (ET_EXEC=2 / ET_DYN=3, PIE do prospero-clang) são
+        # patcheados na CÓPIA staged — o ELF original permanece intacto.
+        if e_type not in (ET_EXEC, ET_DYN):
             sys.exit(f"[ERRO] e_type=0x{e_type:04x} inesperado; apenas ET_EXEC "
-                     "(2), 0xFE10 e 0xFE18 são suportados.")
+                     "(2), ET_DYN (3), 0xFE10 e 0xFE18 são suportados.")
         struct.pack_into("<H", data, 0x10, 0xFE18)
-        print("[INFO] e_type patcheado 0x0002 -> 0xFE18 na cópia staged "
+        print(f"[INFO] e_type patcheado 0x{e_type:04x} -> 0xFE18 na cópia staged "
               "(necessário para fake-sign do ps5-pkgkit).")
     (STAGE_DIR / "eboot.bin").write_bytes(bytes(data))
     shutil.copy2(ROOT / "assets" / "icon0.png", sce_sys / "icon0.png")
