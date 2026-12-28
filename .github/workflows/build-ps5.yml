@@ -40,16 +40,6 @@ jobs:
           make ps5
           ls -lh xcloudps5_server.elf
 
-      - name: Assemble PS5-ready XCLDP0001 package
-        run: |
-          python3 build_package.py
-          cp ps5_native/xcloudps5_server.elf dist/XCLDP0001/eboot.elf
-          cp ps5_native/xcloudps5_server.elf dist/xcloudps5_server.elf
-          mkdir -p dist/XCLDP0001/app/ps5_native
-          cp ps5_native/xcloudps5_server.elf dist/XCLDP0001/app/ps5_native/xcloudps5_server.elf
-          cd dist && zip -r -q xcloudps5_XCLDP0001_PS5_READY.zip XCLDP0001 xcloudps5_server.elf
-          ls -lh xcloudps5_server.elf xcloudps5_XCLDP0001_PS5_READY.zip xcloudps5_XCLDP0001.zip
-
       - name: Build installable fake .pkg (ps5-pkgkit + make_pkg.py)
         run: |
           git clone --depth 1 https://github.com/BlackBearRevived/ps5-pkgkit.git /tmp/ps5-pkgkit
@@ -60,12 +50,9 @@ jobs:
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xcloudps5-PS5-SingleELF
+          name: xcloudps5-PS5-pkg
           path: |
-            dist/xcloudps5_server.elf
             dist/xcloudps5.pkg
-            dist/xcloudps5_XCLDP0001_PS5_READY.zip
-            dist/xcloudps5_XCLDP0001.zip
 
       - name: Publish ELF to GitHub Releases
         uses: softprops/action-gh-release@v2
@@ -78,14 +65,9 @@ jobs:
           body: |
             ## xcloudps5 v3.1 — CloudPlay Edition (inspirado no GR33N PS3 + Better xCloud)
 
-            - **`xcloudps5_server.elf`**: single-ELF autocontido com calibração de **deadzone DualSense**, barras analógicas L2/R2, seleção de **região/idioma**, **favoritos e recentes**, monitor de **ping/latência em gráfico**, login oficial Microsoft (`microsoft.com/link`) e persistência em `/data/xcloudps5/settings.json`.
-            - **`xcloudps5.pkg`**: pacote instalável (fake pkg PPSA99998, fake-assinado via [ps5-pkgkit](https://github.com/BlackBearRevived/ps5-pkgkit)) para PS5 desbloqueado FW 3.00–6.02 — instalar via etaHEN DPI / instalador kstuff-ng com **kstuff ativo**. Single-ELF: o `.pkg` contém apenas o `eboot.bin` (servidor web completo, assets embutidos).
-            - **`xcloudps5_XCLDP0001_PS5_READY.zip`**: pasta `XCLDP0001/` completa com `eboot.elf`, `sce_sys/param.json`, `icon0.png` e `pic1.png` (pronta para `websrv`).
+            - **`xcloudps5.pkg`**: pacote instalável (fake pkg PPSA99998, fake-assinado via [ps5-pkgkit](https://github.com/BlackBearRevived/ps5-pkgkit)) para PS5 desbloqueado FW 3.00–6.02 — instalar via etaHEN DPI / instalador kstuff-ng com **kstuff ativo**. Single-ELF: o `.pkg` contém apenas o `eboot.bin` (servidor web completo com calibração de **deadzone DualSense**, barras analógicas L2/R2, seleção de **região/idioma**, **favoritos e recentes**, monitor de **ping/latência em gráfico**, login oficial Microsoft (`microsoft.com/link`) e persistência em `/data/xcloudps5/settings.json`).
             - **Nota legal:** jogos gratuitos usam os tiers oficiais Free-to-Play (Xbox Cloud / GeForce NOW Free); jogos do Game Pass exigem assinatura oficial ativa.
           files: |
-            dist/xcloudps5_server.elf
             dist/xcloudps5.pkg
-            dist/xcloudps5_XCLDP0001_PS5_READY.zip
-            dist/xcloudps5_XCLDP0001.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
