@@ -22,7 +22,7 @@ ps5: embedded_assets.c xcloudps5_server.c
 ifndef PS5_PAYLOAD_SDK
 	$(error Defina PS5_PAYLOAD_SDK (ex.: export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk))
 endif
-	$(PS5_PAYLOAD_SDK)/bin/prospero-clang -O2 -Wall -Wextra -std=c11 -I../deps/cjson -DPS5_PAYLOAD_SDK $(SRCS) -lm -o xcloudps5_server.elf
+	$(PS5_PAYLOAD_SDK)/bin/prospero-clang -O2 -Wall -Wextra -std=c11 -I../deps/cjson -DPS5_PAYLOAD_SDK $(SRCS) -o xcloudps5_server.elf
 
 clean:
 	rm -f xcloudps5_server xcloudps5_server.exe xcloudps5_server.elf
